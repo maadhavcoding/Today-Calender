@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Today Calendar</title>
+</head>
+<body>
+
+<div id="MyClockDisplay"></div>
+<div id="Mycalender"></div>
+
+<script>
+function showTime(){
+    var date = new Date();
+
+    var h = date.getHours();
+    var m = date.getMinutes();
+    var s = date.getSeconds();
+
+    var d = date.getDate();
+    var month = date.getMonth() + 1;
+    var y = date.getFullYear();
+
+    var session = "AM";
+
+    if(h == 0){
+        h = 12;
+    }
+
+    if(h > 12){
+        h = h - 12;
+        session = "PM";
+    }
+
+    h = (h < 10) ? "0" + h : h;
+    m = (m < 10) ? "0" + m : m;
+    s = (s < 10) ? "0" + s : s;
+    d = (d < 10) ? "0" + d : d;
+    month = (month < 10) ? "0" + month : month;
+
+    var time = h + ":" + m + ":" + s + " " + session;
+    var calendar = d + "/" + month + "/" + y;
+
+    document.getElementById("MyClockDisplay").innerText = time;
+    document.getElementById("Mycalender").innerText = calendar;
+
+    setTimeout(showTime, 1000);
+}
+
+showTime();
+</script>
+
+</body>
+</html>
